@@ -44,23 +44,23 @@ const regLog = {
     try {
       const { email, password } = req.body;
 
-      // 1️⃣ Find user by email
+     
       const user = await data.findOne({ email:email });
       if (!user) {
         return res.status(400).json({ msg: "Invalid email or password" });
       }
 
-      // 2️⃣ Compare password
+     
       const isMatch = bcrypt.compareSync(password, user.password);
       if (!isMatch) {
         return res.status(400).json({ msg: "Invalid email or password" });
       }
 
-      // 3️⃣ Generate JWT token
+      
       const payload = { id: user._id, role: user.role };
       const token = generateToken(payload);
 
-      // 4️⃣ Return success with token
+     
       res.status(200).json({ msg: "Login successful", token });
 
     } catch (err) {
